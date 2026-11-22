@@ -78,7 +78,7 @@ const ReviewPage: React.FC<ReviewPageProps> = ({ initialData, onReset, existingI
 
   useEffect(() => {
     if (consolidated.data && Object.keys(consolidated.data).length > 0) {
-      setEditable(prev => ({ ...prev, ...consolidated.data }));
+      setEditable((prev: any) => ({ ...prev, ...consolidated.data }));
     }
   }, [consolidated.data]);
 
@@ -114,7 +114,7 @@ const ReviewPage: React.FC<ReviewPageProps> = ({ initialData, onReset, existingI
       const proc = processos.find((p: any) => p.id === processoId);
       if (proc && proc.documentos && proc.documentos.length > 0) {
          const docResp = await axios.get(`http://localhost:8000/api/documentos/${proc.documentos[0].id}`);
-         setEditable(prev => ({ ...prev, ...(docResp.data.dados_extraidos || {}) }));
+         setEditable((prev: any) => ({ ...prev, ...(docResp.data.dados_extraidos || {}) }));
          toast.success('Template aplicado!');
          setIsProcessModalOpen(false);
       } else {

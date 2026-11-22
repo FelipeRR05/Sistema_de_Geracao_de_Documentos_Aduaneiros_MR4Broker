@@ -48,9 +48,9 @@ function App() {
     return !extractionData ? (
       <UploadPage onUploadComplete={handleUploadComplete} />
     ) : (
-      <ReviewPage 
-        initialData={extractionData} 
-        onReset={handleReset} 
+      <ReviewPage
+        initialData={extractionData}
+        onReset={handleReset}
         existingId={editingDocId}
       />
     );
@@ -59,7 +59,7 @@ function App() {
   return (
     <div className="min-h-screen w-full bg-white text-slate-900 font-sans selection:bg-accent selection:text-primary flex overflow-hidden">
       <Toaster position="top-center" richColors />
-      
+
       {/* Sidebar */}
       <div className={`${isSidebarOpen ? 'w-72' : 'w-20'} bg-primary transition-all duration-300 flex flex-col border-r border-white/10 relative z-50 shrink-0`}>
         <div className="p-6 flex items-center justify-between">
@@ -89,7 +89,7 @@ function App() {
             <Briefcase size={20} />
             {isSidebarOpen && "Processos Salvos"}
           </button>
-          
+
           <button
             onClick={() => setActivePage('modelos')}
             className={`w-full flex items-center gap-4 p-4 rounded-xl transition-all font-bold uppercase text-xs tracking-widest
@@ -121,7 +121,7 @@ function App() {
 
       {/* Main Content */}
       <div className="flex-1 flex justify-center items-start min-h-screen p-4 overflow-y-auto bg-slate-50/50">
-        <div className="w-full flex justify-center py-8">
+        <div className={`w-full flex justify-center ${activePage === 'modelos' ? 'py-6' : 'py-8'}`}>
           {renderContent()}
         </div>
       </div>

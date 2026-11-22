@@ -1,6 +1,6 @@
 import os
 import aiofiles
-from fastapi import FastAPI, UploadFile, File, HTTPException, Depends, Form
+from fastapi import FastAPI, UploadFile, File, HTTPException, Depends, Form, Request
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional, Dict, Any
 from sqlalchemy.orm import Session
@@ -335,6 +335,82 @@ async def update_template_coords(id: int, coords: Dict[str, Any], db: Session = 
     db_t.coordenadas = coords
     db.commit()
     return db_t
+
+@app.api_route("/api/templates/{id}/test-pdf", methods=["GET", "POST"])
+async def get_template_test_pdf(
+    id: int, 
+    use_sample: bool = False,
+    request: Request = None,
+    db: Session = Depends(get_db)
+):
+    db_t = db.query(DocumentTemplate).filter(DocumentTemplate.id == id).first()
+    if not db_t: raise HTTPException(status_code=404)
+    
+    aliases = db.query(ExtractionAlias).all()
+    test_data = {}
+    
+    if request and request.method == "POST":
+        try:
+            body = await request.json()
+            if isinstance(body, dict) and "custom_data" in body:
+                test_data = body["custom_data"]
+            elif isinstance(body, dict):
+                test_data = body
+        except Exception:
+            pass
+
+    if not test_data:
+        if use_sample:
+            test_data = {
+                "invoice_number": "INV-2026/8942",
+                "fatura": "INV-2026/8942",
+                "numero_di": "26/0451239-0",
+                "di": "26/0451239-0",
+                "invoice_date": "30/10/2026",
+                "data_emissao": "30/10/2026",
+                "data_desembaraco": "05/11/2026",
+                "shipper": "SHANGHAI INDUSTRIAL TRADING CORP.\n123 HARBOR ROAD, SHANGHAI",
+                "exportador": "SHANGHAI INDUSTRIAL TRADING CORP.\n123 HARBOR ROAD, SHANGHAI",
+                "consignee": "MR4 BROKER IMPORTAÇÃO E LOGÍSTICA LTDA\nAV. DAS NAÇÕES, 500 - SANTOS/SP",
+                "importador": "MR4 BROKER IMPORTAÇÃO E LOGÍSTICA LTDA\nAV. DAS NAÇÕES, 500 - SANTOS/SP",
+                "notify_party": "MR4 BROKER ADUANEIRA BRASIL",
+                "incoterm": "FOB - SHANGHAI",
+                "currency": "USD",
+                "moeda": "USD",
+                "valor_total": "148.500,00",
+                "total_value": "148.500,00",
+                "gross_weight": "16.450,00",
+                "peso_bruto": "16.450,00",
+                "net_weight": "15.200,00",
+                "peso_liquido": "15.200,00",
+                "conhecimento_embarque": "MAEU982347102",
+                "bl_number": "MAEU982347102",
+                "container_number": "MSCU7829103 / 40HC",
+                "seal_number": "SL-BR882910",
+                "port_of_loading": "PORT OF SHANGHAI (CNSHA)",
+                "porto_embarque": "SHANGHAI (CNSHA)",
+                "port_of_discharge": "PORTO DE SANTOS (BRSSZ)",
+                "porto_destino": "SANTOS (BRSSZ)",
+                "ncm_hs_code": "8471.30.12",
+                "country_of_origin": "CHINA",
+                "pais_origem": "CHINA",
+                "payment_terms": "T/T 30 DIAS"
+            }
+            for a in aliases:
+                if a.campo_sistema not in test_data:
+                    test_data[a.campo_sistema] = f"{a.label_exibicao} Exemplo"
+        else:
+            for a in aliases:
+                test_data[a.campo_sistema] = f"[{a.label_exibicao}]"
+            test_data.setdefault("invoice_number", "[FATURA REFERÊNCIA]")
+            test_data.setdefault("invoice_date", "[DATA DE EMISSÃO]")
+            test_data.setdefault("shipper", "[EXPORTADOR / SHIPPER]")
+            test_data.setdefault("consignee", "[IMPORTADOR / CONSIGNEE]")
+
+    test_pdf_filename = f"teste_template_{id}.pdf"
+    test_pdf_path = os.path.join(PDF_DIR, test_pdf_filename)
+    fill_pdf_template(test_data, db_t.caminho_pdf_base, db_t.coordenadas or {}, test_pdf_path)
+    return FileResponse(test_pdf_path, media_type='application/pdf', filename=test_pdf_filename)
 
 @app.get("/api/templates/{id}/preview")
 async def get_template_preview(id: int, db: Session = Depends(get_db)):

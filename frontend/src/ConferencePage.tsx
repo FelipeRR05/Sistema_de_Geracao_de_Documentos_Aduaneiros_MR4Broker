@@ -13,11 +13,11 @@ const ConferencePage: React.FC = () => {
     if (!instrucaoFile || !draftFile) return;
     setIsComparing(true);
     setResults(null);
-    
+
     const formData = new FormData();
     formData.append('instrucao_file', instrucaoFile);
     formData.append('draft_file', draftFile);
-    
+
     const promise = axios.post('http://localhost:8000/api/compare', formData);
 
     toast.promise(promise, {
@@ -40,16 +40,16 @@ const ConferencePage: React.FC = () => {
 
   return (
     <div className="w-full max-w-4xl animate-in fade-in zoom-in duration-700 space-y-6">
-      
+
       {/* Upload Section */}
       <div className="bg-card/40 backdrop-blur-xl text-card-foreground rounded-[2rem] shadow-2xl border border-white/10 overflow-hidden p-8">
         <h2 className="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
           <Scale className="text-accent" />
           Conferência de Documentos
         </h2>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
+
           {/* Instrução / Invoice Upload */}
           <div className="space-y-3">
             <h3 className="font-bold text-slate-600 ml-2">1. Instrução / Invoice</h3>
@@ -59,7 +59,7 @@ const ConferencePage: React.FC = () => {
                   <Upload className="mb-2 text-accent/60" size={30} />
                   <p className="text-sm font-bold text-slate-400">Anexar Instrução</p>
                 </div>
-                <input type="file" className="hidden" onChange={(e) => { if(e.target.files) setInstrucaoFile(e.target.files[0]) }} accept=".pdf,.xlsx,.xls" />
+                <input type="file" className="hidden" onChange={(e) => { if (e.target.files) setInstrucaoFile(e.target.files[0]) }} accept=".pdf,.xlsx,.xls" />
               </label>
             ) : (
               <div className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-white/5 border-slate-200">
@@ -81,7 +81,7 @@ const ConferencePage: React.FC = () => {
                   <Upload className="mb-2 text-accent/60" size={30} />
                   <p className="text-sm font-bold text-slate-400">Anexar Draft BL</p>
                 </div>
-                <input type="file" className="hidden" onChange={(e) => { if(e.target.files) setDraftFile(e.target.files[0]) }} accept=".pdf,.xlsx,.xls" />
+                <input type="file" className="hidden" onChange={(e) => { if (e.target.files) setDraftFile(e.target.files[0]) }} accept=".pdf,.xlsx,.xls" />
               </label>
             ) : (
               <div className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-white/5 border-slate-200">
@@ -93,7 +93,7 @@ const ConferencePage: React.FC = () => {
               </div>
             )}
           </div>
-          
+
         </div>
 
         <button
@@ -113,7 +113,7 @@ const ConferencePage: React.FC = () => {
       {results && (
         <div className="bg-white rounded-[2rem] shadow-xl p-8 border border-slate-100 animate-in slide-in-from-bottom-4">
           <h3 className="text-xl font-bold text-slate-800 mb-6 border-b pb-4">Resultados da Conferência</h3>
-          
+
           {results.general_observations && (
             <div className="mb-8 bg-slate-50 p-4 rounded-xl text-slate-700 text-sm border border-slate-100">
               <span className="font-bold text-slate-900 block mb-2">Observações Gerais:</span>
@@ -127,7 +127,7 @@ const ConferencePage: React.FC = () => {
                 const statusLower = comp.status?.toLowerCase() || '';
                 const isIdentico = statusLower === 'idêntico' || statusLower === 'identico' || statusLower === 'conferido' || comp.is_match === true || String(comp.is_match).toLowerCase() === 'true';
                 const isParecido = statusLower === 'parecido';
-                const isDivergente = !isIdentico && !isParecido;
+                // const isDivergente
 
                 return (
                   <div key={idx} className={`flex items-start gap-4 p-4 border rounded-2xl ${isIdentico ? 'bg-green-50/50 border-green-100' : isParecido ? 'bg-yellow-50/50 border-yellow-100' : 'bg-red-50/50 border-red-100'}`}>

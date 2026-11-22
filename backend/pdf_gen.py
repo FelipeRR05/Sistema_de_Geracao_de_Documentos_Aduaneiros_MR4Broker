@@ -24,10 +24,67 @@ class MR4PDF(FPDF):
         self.set_text_color(128, 128, 128)
         self.cell(0, 10, f'Pagina {self.page_no()}/{{nb}}', align='C')
 
+def parse_hex_color(hex_str: str, default=(0.0, 0.0, 0.0)):
+    if not hex_str or not isinstance(hex_str, str):
+        return default
+    hex_clean = hex_str.strip().lstrip('#')
+    if len(hex_clean) == 3:
+        hex_clean = ''.join([c*2 for c in hex_clean])
+    if len(hex_clean) != 6:
+        return default
+    try:
+        return tuple(int(hex_clean[i:i+2], 16) / 255.0 for i in (0, 2, 4))
+    except Exception:
+        return default
+
+def get_font_name(family: str, is_bold: bool = False, is_italic: bool = False, weight: str = 'normal') -> str:
+    fam = (family or "helv").lower()
+    wt = (weight or "normal").lower()
+    
+    bold = is_bold or (wt in ["bold", "bold_italic"])
+    italic = is_italic or (wt in ["italic", "oblique", "bold_italic"])
+    
+    if "times" in fam:
+        if bold and italic:
+            return "tibi"
+        if bold:
+            return "tibo"
+        if italic:
+            return "tiit"
+        return "times"
+    elif "couri" in fam:
+        if bold and italic:
+            return "cobi"
+        if bold:
+            return "cobo"
+        if italic:
+            return "coit"
+        return "couri"
+    else:  # helvetica / default
+        if bold and italic:
+            return "hebi"
+        if bold:
+            return "hebo"
+        if italic:
+            return "heit"
+        return "helv"
+
+def get_align_code(align_str: str) -> int:
+    a = (align_str or "left").lower()
+    if a == "center":
+        return 1
+    elif a == "right":
+        return 2
+    elif a == "justify":
+        return 3
+    return 0  # left
+
 def fill_pdf_template(data: dict, base_pdf_path: str, coordinates: dict, output_path: str):
     """
-    Fills an existing PDF template using coordinates (x, y, font_size).
-    Coordinates from frontend are scaled to PDF points.
+    Fills an existing PDF template using coordinates:
+    x, y, width, height, font_family, font_size, is_bold, is_italic, alignment, vertical_alignment,
+    color, border_style, background, prefix/suffix.
+    Coordinates are scaled to standard A4 PDF points (595 x 842 pt).
     """
     doc = None
     try:
@@ -38,16 +95,126 @@ def fill_pdf_template(data: dict, base_pdf_path: str, coordinates: dict, output_
             doc = fitz.open(base_pdf_path)
             page = doc[0]
         
-        for field, coords in coordinates.items():
-            val = data.get(field)
-            if val is None or val == "":
+        for field, coords in (coordinates or {}).items():
+            if not isinstance(coords, dict):
                 continue
+
+            val = data.get(field)
+            if val is None or str(val).strip() == "":
+                val = coords.get('fallback_text', '')
+                if not val:
+                    continue
             
-            x = coords.get('x', 0)
-            y = coords.get('y', 0)
-            font_size = coords.get('font_size', 10)
+            x = float(coords.get('x', 0))
+            y = float(coords.get('y', 0))
+            width = float(coords.get('width', 180))
+            height = float(coords.get('height', 22))
             
-            page.insert_text((x, y), str(val), fontsize=font_size, color=(0, 0, 0))
+            # Garantir tamanho minimo utilizavel
+            if width <= 0:
+                width = 180
+            if height <= 0:
+                height = 22
+
+            font_size = float(coords.get('font_size', 10))
+            font_family = coords.get('font_family', 'helv')
+            
+            # Suporte a Negrito e Itálico simultâneos
+            is_bold = bool(coords.get('is_bold', coords.get('font_weight') in ['bold', 'bold_italic']))
+            is_italic = bool(coords.get('is_italic', coords.get('font_weight') in ['italic', 'bold_italic']))
+            
+            alignment = coords.get('alignment', 'left')
+            valign = coords.get('vertical_alignment', 'middle')
+            color_hex = coords.get('color', '#002B49')
+            
+            # Estilo de Borda: 'none', 'full', 'bottom'
+            border_style = coords.get('border_style')
+            if not border_style:
+                border_style = 'full' if coords.get('has_border') else 'none'
+            
+            border_color_hex = coords.get('border_color', '#000000')
+            bg_color_hex = coords.get('background_color', '')
+            prefix = coords.get('prefix', '')
+            suffix = coords.get('suffix', '')
+
+            display_text = f"{prefix}{val}{suffix}"
+            rect = fitz.Rect(x, y, x + width, y + height)
+
+            # Preenchimento de fundo se definido
+            fill_tuple = None
+            if bg_color_hex and bg_color_hex.lower() not in ['', 'transparent', '#ffffff']:
+                fill_tuple = parse_hex_color(bg_color_hex)
+
+            stroke_tuple = None
+            if border_style in ['full', 'bottom']:
+                stroke_tuple = parse_hex_color(border_color_hex, default=(0.0, 0.0, 0.0))
+
+            # Desenhar Borda e/ou Fundo
+            if border_style == 'full':
+                page.draw_rect(
+                    rect,
+                    color=stroke_tuple,
+                    fill=fill_tuple,
+                    width=0.75
+                )
+            elif border_style == 'bottom':
+                if fill_tuple:
+                    page.draw_rect(rect, fill=fill_tuple, width=0)
+                # Linha abaixo
+                p1 = fitz.Point(x, y + height)
+                p2 = fitz.Point(x + width, y + height)
+                page.draw_line(p1, p2, color=stroke_tuple, width=1.0)
+            elif fill_tuple:
+                page.draw_rect(rect, fill=fill_tuple, width=0)
+
+            font_name = get_font_name(font_family, is_bold=is_bold, is_italic=is_italic)
+            align_code = get_align_code(alignment)
+            text_color = parse_hex_color(color_hex, default=(0.0, 0.17, 0.29))
+
+            avail_w = max(10.0, width - 4.0)
+            measurer = page.new_shape()
+            res_measure = measurer.insert_textbox(
+                fitz.Rect(0, 0, avail_w, 2000),
+                str(display_text),
+                fontsize=font_size,
+                fontname=font_name
+            )
+            text_height = max(font_size, 2000.0 - res_measure)
+
+            if valign == 'top':
+                offset_y = 2.0
+            elif valign == 'bottom':
+                bottom_pad = 4.0 if border_style == 'bottom' else 2.0
+                extra_space = height - text_height - bottom_pad
+                offset_y = max(2.0, extra_space)
+            else: # middle
+                extra_space = height - text_height
+                offset_y = max(2.0, extra_space / 2.0)
+
+            draw_rect = fitz.Rect(
+                x + 2,
+                y + offset_y,
+                x + width - 2,
+                y + offset_y + text_height + 4
+            )
+            
+            res_draw = page.insert_textbox(
+                draw_rect,
+                str(display_text),
+                fontsize=font_size,
+                fontname=font_name,
+                color=text_color,
+                align=align_code
+            )
+            if res_draw < 0:
+                page.insert_textbox(
+                    fitz.Rect(x + 2, y + 2, x + width - 2, y + height - 2),
+                    str(display_text),
+                    fontsize=font_size,
+                    fontname=font_name,
+                    color=text_color,
+                    align=align_code
+                )
 
         doc.save(output_path)
     finally:

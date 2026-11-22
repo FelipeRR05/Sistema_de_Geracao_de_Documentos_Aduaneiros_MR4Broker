@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Search, Edit2, Trash2, Copy, FileText, Download, Loader2, X, Sparkles, Database, Save, Brain, FilePlus, Cpu } from 'lucide-react';
+import { Plus, Search, Edit2, Trash2, Copy, Download, Loader2, Sparkles, Database, FilePlus, Cpu } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 
@@ -42,7 +42,7 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
 
   useEffect(() => {
     fetchProcessos();
-    axios.get('http://localhost:8000/api/templates').then(r => setTemplates(r.data)).catch(() => {});
+    axios.get('http://localhost:8000/api/templates').then(r => setTemplates(r.data)).catch(() => { });
   }, []);
 
   const handleCreate = async (e: React.FormEvent) => {
@@ -100,16 +100,6 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
     }
   };
 
-  const handleSaveAsTemplate = async (id: number) => {
-    try {
-      await axios.post(`http://localhost:8000/api/processos/${id}/save-as-template`);
-      toast.success('Processo marcado como Template!');
-      fetchProcessos();
-    } catch (err) {
-      toast.error('Erro ao salvar template.');
-    }
-  };
-
   const openTemplateSelection = (docId: number) => {
     setSelectedDocId(docId);
     setIsTemplateModalOpen(true);
@@ -133,7 +123,7 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
     }
   };
 
-  const filtered = processos.filter(p => 
+  const filtered = processos.filter(p =>
     p.numero_processo.toLowerCase().includes(search.toLowerCase()) ||
     p.cliente.toLowerCase().includes(search.toLowerCase())
   );
@@ -145,7 +135,7 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
           <h1 className="text-4xl font-black tracking-tighter text-slate-900 uppercase">Processos <span className="text-accent">Salvos</span></h1>
           <p className="text-slate-500 font-bold tracking-widest text-[10px] uppercase mt-1">Gestão de Processos</p>
         </div>
-        <button 
+        <button
           onClick={() => setIsSelectionModalOpen(true)}
           className="flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg hover:brightness-110 active:scale-95"
         >
@@ -157,9 +147,9 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
       <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-200 overflow-hidden">
         <div className="p-8 border-b border-slate-100 flex items-center gap-4 bg-slate-50/50">
           <Search className="text-slate-400" size={20} />
-          <input 
-            type="text" 
-            placeholder="Buscar por processo ou cliente..." 
+          <input
+            type="text"
+            placeholder="Buscar por processo ou cliente..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="bg-transparent border-none outline-none text-sm font-bold w-full"
@@ -195,14 +185,14 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
                     <div className="flex items-center justify-end gap-2">
                       {p.documentos && p.documentos.length > 0 && (
                         <>
-                          <button 
+                          <button
                             onClick={() => openDocEdit(p.documentos![0].id)}
                             className="p-2 text-slate-400 hover:text-accent transition-colors"
                             title="Revisar Dados do Processo"
                           >
                             <Edit2 size={18} />
                           </button>
-                          <button 
+                          <button
                             onClick={() => openTemplateSelection(p.documentos![0].id)}
                             className="flex items-center gap-2 px-3 py-1.5 bg-accent/10 text-accent hover:bg-accent hover:text-primary rounded-lg transition-all text-[10px] font-black uppercase"
                           >
@@ -210,9 +200,9 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
                           </button>
                         </>
                       )}
-                      <button 
-                        onClick={() => { setEditingProcesso(p); setFormData({numero_processo:p.numero_processo, cliente:p.cliente, is_template:p.is_template}); setIsEditModalOpen(true); }} 
-                        className="p-2 text-slate-400 hover:text-accent transition-colors" 
+                      <button
+                        onClick={() => { setEditingProcesso(p); setFormData({ numero_processo: p.numero_processo, cliente: p.cliente, is_template: p.is_template }); setIsEditModalOpen(true); }}
+                        className="p-2 text-slate-400 hover:text-accent transition-colors"
                         title="Configurações do Processo"
                       >
                         <Database size={18} />
@@ -238,7 +228,7 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
           <div className="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden border border-white/20 p-12">
             <h2 className="text-3xl font-black text-center uppercase mb-8 tracking-tighter">Escolha como <span className="text-accent">Começar</span></h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <button 
+              <button
                 onClick={() => { window.location.reload(); }} // Simplificação para voltar ao upload
                 className="p-8 bg-slate-50 rounded-3xl border-2 border-slate-100 hover:border-accent hover:bg-accent/5 transition-all text-center group"
               >
@@ -246,7 +236,7 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
                 <h3 className="font-black text-slate-700 uppercase mb-2">Anexar Documentos (IA)</h3>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">Deixe nossa inteligência extrair os dados automaticamente</p>
               </button>
-              <button 
+              <button
                 onClick={() => { setIsSelectionModalOpen(false); setIsModalOpen(true); }}
                 className="p-8 bg-slate-50 rounded-3xl border-2 border-slate-100 hover:border-accent hover:bg-accent/5 transition-all text-center group"
               >
@@ -255,7 +245,7 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">Inicie um processo em branco e preencha os campos depois</p>
               </button>
             </div>
-            <button onClick={()=>setIsSelectionModalOpen(false)} className="w-full mt-8 text-xs font-black text-slate-400 uppercase hover:text-slate-600">Cancelar</button>
+            <button onClick={() => setIsSelectionModalOpen(false)} className="w-full mt-8 text-xs font-black text-slate-400 uppercase hover:text-slate-600">Cancelar</button>
           </div>
         </div>
       )}
@@ -265,15 +255,15 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/40 backdrop-blur-md animate-in fade-in">
           <div className="bg-white w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-white/20">
             <div className="bg-primary p-8 text-center text-white">
-               <h2 className="text-2xl font-black uppercase tracking-tight">Manual <span className="text-accent">Entry</span></h2>
+              <h2 className="text-2xl font-black uppercase tracking-tight">Manual <span className="text-accent">Entry</span></h2>
             </div>
             <form onSubmit={handleCreate} className="p-10 space-y-6">
-              <input type="text" required value={formData.numero_processo} onChange={e=>setFormData({...formData, numero_processo:e.target.value})} placeholder="Nº do Processo / Fatura" className="w-full bg-slate-50 px-6 py-4 rounded-2xl border-2 border-gray-100 outline-none focus:border-accent font-bold" />
-              <input type="text" required value={formData.cliente} onChange={e=>setFormData({...formData, cliente:e.target.value})} placeholder="Nome do Cliente" className="w-full bg-slate-50 px-6 py-4 rounded-2xl border-2 border-gray-100 outline-none focus:border-accent font-bold" />
+              <input type="text" required value={formData.numero_processo} onChange={e => setFormData({ ...formData, numero_processo: e.target.value })} placeholder="Nº do Processo / Fatura" className="w-full bg-slate-50 px-6 py-4 rounded-2xl border-2 border-gray-100 outline-none focus:border-accent font-bold" />
+              <input type="text" required value={formData.cliente} onChange={e => setFormData({ ...formData, cliente: e.target.value })} placeholder="Nome do Cliente" className="w-full bg-slate-50 px-6 py-4 rounded-2xl border-2 border-gray-100 outline-none focus:border-accent font-bold" />
               <button type="submit" disabled={isLoading} className="w-full py-5 bg-accent text-primary rounded-2xl font-black text-lg transition-all shadow-lg hover:brightness-110">
                 {isLoading ? <Loader2 className="animate-spin mx-auto" size={24} /> : "INICIAR PROCESSO"}
               </button>
-              <button type="button" onClick={()=>setIsModalOpen(false)} className="w-full text-xs font-black text-slate-400 uppercase hover:text-slate-600">Voltar</button>
+              <button type="button" onClick={() => setIsModalOpen(false)} className="w-full text-xs font-black text-slate-400 uppercase hover:text-slate-600">Voltar</button>
             </form>
           </div>
         </div>
@@ -284,19 +274,19 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/40 backdrop-blur-md animate-in fade-in">
           <div className="bg-white w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-white/20">
             <div className="bg-primary p-8 text-center text-white">
-               <h2 className="text-2xl font-black uppercase tracking-tight">Configurar <span className="text-accent">Processo</span></h2>
+              <h2 className="text-2xl font-black uppercase tracking-tight">Configurar <span className="text-accent">Processo</span></h2>
             </div>
             <form onSubmit={handleUpdateProcesso} className="p-10 space-y-6">
-              <input type="text" required value={formData.numero_processo} onChange={e=>setFormData({...formData, numero_processo:e.target.value})} className="w-full bg-slate-50 px-6 py-4 rounded-2xl border-2 border-gray-100 outline-none focus:border-accent font-bold" />
-              <input type="text" required value={formData.cliente} onChange={e=>setFormData({...formData, cliente:e.target.value})} className="w-full bg-slate-50 px-6 py-4 rounded-2xl border-2 border-gray-100 outline-none focus:border-accent font-bold" />
+              <input type="text" required value={formData.numero_processo} onChange={e => setFormData({ ...formData, numero_processo: e.target.value })} className="w-full bg-slate-50 px-6 py-4 rounded-2xl border-2 border-gray-100 outline-none focus:border-accent font-bold" />
+              <input type="text" required value={formData.cliente} onChange={e => setFormData({ ...formData, cliente: e.target.value })} className="w-full bg-slate-50 px-6 py-4 rounded-2xl border-2 border-gray-100 outline-none focus:border-accent font-bold" />
               <div className="flex items-center gap-3 px-1">
-                <input type="checkbox" checked={formData.is_template} onChange={e=>setFormData({...formData, is_template:e.target.checked})} className="w-5 h-5 accent-accent" />
+                <input type="checkbox" checked={formData.is_template} onChange={e => setFormData({ ...formData, is_template: e.target.checked })} className="w-5 h-5 accent-accent" />
                 <label className="text-xs font-black text-slate-500 uppercase">Utilizar como Template de Sistema</label>
               </div>
               <button type="submit" disabled={isLoading} className="w-full py-5 bg-accent text-primary rounded-2xl font-black text-lg transition-all shadow-lg hover:brightness-110">
                 {isLoading ? <Loader2 className="animate-spin mx-auto" size={24} /> : "SALVAR ALTERAÇÕES"}
               </button>
-              <button type="button" onClick={()=>setIsEditModalOpen(false)} className="w-full text-xs font-black text-slate-400 uppercase hover:text-slate-600">Cancelar</button>
+              <button type="button" onClick={() => setIsEditModalOpen(false)} className="w-full text-xs font-black text-slate-400 uppercase hover:text-slate-600">Cancelar</button>
             </form>
           </div>
         </div>
@@ -311,7 +301,7 @@ const ProcessesPage: React.FC<ProcessesPageProps> = ({ onEditDocument }) => {
               <p className="text-[10px] font-bold text-white/60 uppercase tracking-widest mt-1">Escolha o modelo de saída</p>
             </div>
             <div className="p-6 space-y-3">
-              <button 
+              <button
                 onClick={() => handleDownloadWithTemplate(null)}
                 className="w-full p-4 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-left text-xs font-black text-slate-700 uppercase transition-all flex justify-between items-center group"
               >
