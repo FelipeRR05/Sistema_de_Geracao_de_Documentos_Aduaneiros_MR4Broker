@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #002B49;
   --color-accent: #E1B12C;
@@ -16,9 +18,10 @@
 }
 
 :root {
+  color-scheme: light dark;
   --background: 0 0% 100%;
   --foreground: 222.2 84% 4.9%;
-  --primary: 203 100% 14%; 
+  --primary: 203 100% 14%;
   --primary-foreground: 210 40% 98%;
   --secondary: 210 40% 96.1%;
   --secondary-foreground: 222.2 47.4% 11.2%;
@@ -28,22 +31,193 @@
   --input: 214.3 31.8% 91.4%;
   --ring: 222.2 84% 4.9%;
   --accent: 45 76% 53%;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]),
+  &:where(.dark) {
+    color-scheme: dark;
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 }
 
 body {
-  @apply bg-white text-slate-900 transition-all duration-300 antialiased font-sans;
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased font-sans;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-track {
   @apply bg-transparent;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  @apply bg-slate-200 rounded-full;
+  @apply bg-slate-200 dark:bg-slate-700 rounded-full;
 }
 
-input, textarea {
-  @apply bg-slate-50 border-slate-200 text-slate-900 focus:border-accent focus:ring-accent/20;
+input:not(.bg-transparent),
+textarea:not(.bg-transparent),
+select:not(.bg-transparent) {
+  @apply bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-accent focus:ring-accent/20;
+}
+
+input.bg-transparent,
+.dark input.bg-transparent,
+input[class*="bg-transparent"],
+.dark input[class*="bg-transparent"] {
+  background-color: transparent !important;
+}
+
+.pdf-canvas-sheet {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.dark .bg-card,
+.dark .bg-card\/40 {
+  background-color: rgba(15, 23, 42, 0.85);
+}
+
+.dark .bg-white:not(.pdf-canvas-sheet):not(.pdf-canvas-sheet *) {
+  background-color: #0f172a;
+}
+
+.dark .bg-slate-50:not(.pdf-canvas-sheet *),
+.dark .bg-slate-50\/30:not(.pdf-canvas-sheet *),
+.dark .bg-slate-50\/50:not(.pdf-canvas-sheet *) {
+  background-color: #1e293b;
+}
+
+.dark .bg-slate-100:not(.pdf-canvas-sheet *) {
+  background-color: #1e293b;
+}
+
+.dark .border-slate-100:not(.pdf-canvas-sheet *),
+.dark .border-slate-200:not(.pdf-canvas-sheet *),
+.dark .border-gray-100:not(.pdf-canvas-sheet *) {
+  border-color: #334155;
+}
+
+.dark .divide-slate-50> :not([hidden])~ :not([hidden]),
+.dark .divide-slate-100> :not([hidden])~ :not([hidden]),
+.dark .divide-slate-200> :not([hidden])~ :not([hidden]) {
+  border-color: #334155;
+}
+
+.dark .text-slate-900:not(.pdf-canvas-sheet *),
+.dark .text-slate-800:not(.pdf-canvas-sheet *) {
+  color: #f8fafc;
+}
+
+.dark .text-slate-700:not(.pdf-canvas-sheet *) {
+  color: #e2e8f0;
+}
+
+.dark .text-slate-600:not(.pdf-canvas-sheet *) {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-500:not(.pdf-canvas-sheet *) {
+  color: #94a3b8;
+}
+
+.dark .text-slate-400:not(.pdf-canvas-sheet *) {
+  color: #94a3b8;
+}
+
+.dark .text-primary:not(.pdf-canvas-sheet *):not(button.bg-accent *):not(.bg-accent *):not(.bg-accent) {
+  color: #f1f5f9;
+}
+
+.dark button.bg-primary:not(.sidebar *),
+.dark div.bg-primary:not(.sidebar *):not(header *):not(.modal-header *) {
+  background-color: #1e3a5f;
+  color: #ffffff;
+}
+
+.dark .bg-primary.text-accent {
+  background-color: #1e3a5f !important;
+  color: #facc15 !important;
+  border-color: #eab308 !important;
+}
+
+.dark svg.text-slate-400:not(.pdf-canvas-sheet *),
+.dark svg.text-slate-500:not(.pdf-canvas-sheet *) {
+  color: #cbd5e1;
+}
+
+.dark svg.text-slate-300:not(.pdf-canvas-sheet *) {
+  color: #94a3b8;
+}
+
+.dark .hover\:bg-slate-50:hover:not(.pdf-canvas-sheet *),
+.dark .hover\:bg-slate-100:hover:not(.pdf-canvas-sheet *) {
+  background-color: #334155;
+}
+
+.dark .hover\:bg-slate-200:hover:not(.pdf-canvas-sheet *) {
+  background-color: #475569;
+}
+
+.dark .bg-emerald-50:not(.pdf-canvas-sheet *),
+.dark .bg-emerald-50\/40:not(.pdf-canvas-sheet *),
+.dark .bg-green-50:not(.pdf-canvas-sheet *),
+.dark .bg-green-50\/50:not(.pdf-canvas-sheet *) {
+  background-color: rgba(6, 78, 59, 0.45);
+  border-color: rgba(5, 150, 105, 0.4);
+}
+
+.dark .text-emerald-600:not(.pdf-canvas-sheet *),
+.dark .text-emerald-700:not(.pdf-canvas-sheet *),
+.dark .text-green-800:not(.pdf-canvas-sheet *),
+.dark .text-green-900:not(.pdf-canvas-sheet *) {
+  color: #6ee7b7;
+}
+
+.dark .bg-amber-50:not(.pdf-canvas-sheet *),
+.dark .bg-yellow-50:not(.pdf-canvas-sheet *),
+.dark .bg-yellow-50\/50:not(.pdf-canvas-sheet *) {
+  background-color: rgba(120, 53, 15, 0.45);
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+.dark .text-amber-700:not(.pdf-canvas-sheet *),
+.dark .text-amber-800:not(.pdf-canvas-sheet *),
+.dark .text-amber-900:not(.pdf-canvas-sheet *),
+.dark .text-yellow-800:not(.pdf-canvas-sheet *),
+.dark .text-yellow-900:not(.pdf-canvas-sheet *) {
+  color: #fde047;
+}
+
+.dark .bg-red-50:not(.pdf-canvas-sheet *),
+.dark .bg-red-50\/50:not(.pdf-canvas-sheet *),
+.dark .bg-destructive\/10:not(.pdf-canvas-sheet *) {
+  background-color: rgba(136, 19, 55, 0.45);
+  border-color: rgba(225, 29, 72, 0.4);
+}
+
+.dark .text-red-600:not(.pdf-canvas-sheet *),
+.dark .text-red-700:not(.pdf-canvas-sheet *),
+.dark .text-red-800:not(.pdf-canvas-sheet *),
+.dark .text-red-900:not(.pdf-canvas-sheet *) {
+  color: #fca5a5;
+}
+
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
 }

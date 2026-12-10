@@ -651,7 +651,7 @@ export const TemplatesPage: React.FC = () => {
     return (
       <div className="w-full h-full px-3 md:px-5 pt-0 pb-0 flex flex-col min-h-screen">
         {/* Barra Superior de Ferramentas */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3 bg-white p-3 px-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3 bg-white dark:bg-slate-900 p-3 px-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-4">
             <button
               onClick={() => {
@@ -659,21 +659,21 @@ export const TemplatesPage: React.FC = () => {
                   setEditingTemplate(null);
                 }
               }}
-              className="p-2.5 bg-slate-50 hover:bg-primary hover:text-white rounded-xl text-slate-700 transition-all border border-slate-200"
+              className="p-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-primary hover:text-white dark:hover:bg-slate-700 rounded-xl text-slate-700 dark:text-slate-200 transition-all border border-slate-200 dark:border-slate-700"
               title="Voltar à lista"
             >
               <ArrowLeft size={18} />
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-black text-primary uppercase tracking-tight">
+                <h1 className="text-xl font-black text-primary dark:text-slate-100 uppercase tracking-tight">
                   Editor de Layout: <span className="text-accent">{editingTemplate.nome_modelo}</span>
                 </h1>
-                <span className="bg-accent/15 text-primary border border-accent/40 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">
+                <span className="bg-accent/15 text-primary dark:text-amber-300 border border-accent/40 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">
                   {editingTemplate.tipo_documento || 'A4'}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mt-0.5">
                 {Object.keys(safeCoords).length} campo(s) mapeado(s) na folha
               </p>
             </div>
@@ -681,27 +681,27 @@ export const TemplatesPage: React.FC = () => {
 
           <div className="flex items-center gap-2">
             {/* Controles de Zoom */}
-            <div className="flex items-center bg-slate-50 rounded-xl p-1 border border-slate-200">
+            <div className="flex items-center bg-slate-50 dark:bg-slate-800 rounded-xl p-1 border border-slate-200 dark:border-slate-700">
               <button
                 onClick={() => setZoom(z => Math.max(0.6, Number((z - 0.1).toFixed(1))))}
-                className="p-1.5 text-slate-600 hover:text-primary rounded-lg hover:bg-white transition"
+                className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white rounded-lg hover:bg-white dark:hover:bg-slate-700 transition"
                 title="Reduzir Zoom"
               >
                 <ZoomOut size={16} />
               </button>
-              <span className="text-xs font-black text-slate-700 px-2 min-w-[50px] text-center font-mono">
+              <span className="text-xs font-black text-slate-700 dark:text-slate-200 px-2 min-w-[50px] text-center font-mono">
                 {Math.round(zoom * 100)}%
               </span>
               <button
                 onClick={() => setZoom(z => Math.min(1.5, Number((z + 0.1).toFixed(1))))}
-                className="p-1.5 text-slate-600 hover:text-primary rounded-lg hover:bg-white transition"
+                className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white rounded-lg hover:bg-white dark:hover:bg-slate-700 transition"
                 title="Aumentar Zoom"
               >
                 <ZoomIn size={16} />
               </button>
               <button
                 onClick={() => setZoom(1.0)}
-                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-white transition"
+                className="p-1.5 text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-white dark:hover:bg-slate-700 transition"
                 title="Resetar Zoom (100%)"
               >
                 <RotateCcw size={14} />
@@ -714,7 +714,7 @@ export const TemplatesPage: React.FC = () => {
               onClick={() => setShowSampleData(prev => !prev)}
               className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition border ${showSampleData
                 ? 'bg-accent text-primary border-accent shadow-sm'
-                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`}
               title="Exibir com dados simulados nos campos"
             >
@@ -726,7 +726,7 @@ export const TemplatesPage: React.FC = () => {
             <button
               onClick={() => handleInsertAtDefaultPosition()}
               disabled={!activeFieldForMapping}
-              className="flex items-center gap-2 bg-slate-50 hover:bg-accent/20 border border-slate-200 text-primary px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-sm disabled:opacity-40"
+              className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-accent/20 border border-slate-200 dark:border-slate-700 text-primary dark:text-slate-200 px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-sm disabled:opacity-40"
               title="Insere o campo selecionado em uma posição livre na folha"
             >
               <MousePointer size={15} className="text-accent" />
@@ -760,12 +760,12 @@ export const TemplatesPage: React.FC = () => {
         <div className="flex-1 grid grid-cols-12 gap-4 overflow-hidden">
 
           {/* Painel Esquerdo: Lista de Campos */}
-          <div className="col-span-12 lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col h-[calc(100vh-130px)]">
+          <div className="col-span-12 lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col h-[calc(100vh-130px)]">
             <div className="flex justify-between items-center mb-3">
-              <h3 className="text-xs font-black text-primary uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-xs font-black text-primary dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
                 <Database size={15} className="text-accent" /> Campos do Sistema
               </h3>
-              <span className="text-[10px] font-black bg-primary/10 text-primary px-2.5 py-0.5 rounded-md">
+              <span className="text-[10px] font-black bg-primary/10 dark:bg-accent/20 text-primary dark:text-accent px-2.5 py-0.5 rounded-md">
                 {Object.keys(safeCoords).length}/{Object.keys(dynamicFieldLabels).length}
               </span>
             </div>
@@ -773,16 +773,16 @@ export const TemplatesPage: React.FC = () => {
             {/* Busca de campos & Filtro */}
             <div className="space-y-2 mb-3">
               <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-400" />
                 <input
                   type="text"
                   placeholder="Filtrar campos..."
                   value={fieldSearch}
                   onChange={e => setFieldSearch(e.target.value)}
-                  className="w-full bg-slate-50 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-accent font-bold"
+                  className="w-full bg-slate-50 dark:bg-slate-800 pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-accent font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 />
               </div>
-              <label className="flex items-center gap-1.5 text-[11px] text-slate-500 font-bold cursor-pointer uppercase tracking-tight">
+              <label className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-bold cursor-pointer uppercase tracking-tight">
                 <input
                   type="checkbox"
                   checked={filterUnmapped}
@@ -805,20 +805,20 @@ export const TemplatesPage: React.FC = () => {
                     key={key}
                     onClick={() => setActiveFieldForMapping(key)}
                     className={`w-full p-2.5 rounded-xl border text-left cursor-pointer transition-all flex items-center justify-between ${isActive
-                      ? 'border-accent bg-accent/10 text-primary shadow-sm ring-1 ring-accent'
+                      ? 'border-accent bg-accent/10 dark:bg-accent/20 text-primary dark:text-accent shadow-sm ring-1 ring-accent'
                       : isMapped
-                        ? 'border-emerald-200 bg-emerald-50/40 hover:border-emerald-300'
-                        : 'border-slate-100 hover:border-slate-300 hover:bg-slate-50'
+                        ? 'border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/40 dark:bg-emerald-950/40 hover:border-emerald-300'
+                        : 'border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                       }`}
                   >
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="flex items-center gap-1.5">
-                        <span className={`text-xs font-black truncate uppercase tracking-tight ${isActive ? 'text-primary' : 'text-slate-800'}`}>
+                        <span className={`text-xs font-black truncate uppercase tracking-tight ${isActive ? 'text-primary dark:text-accent' : 'text-slate-800 dark:text-slate-200'}`}>
                           {label}
                         </span>
                       </div>
                       {fieldCfg && (
-                        <p className="text-[9px] text-emerald-700 font-bold mt-0.5">
+                        <p className="text-[9px] text-emerald-700 dark:text-emerald-400 font-bold mt-0.5">
                           X: {fieldCfg.x} | Y: {fieldCfg.y} | {fieldCfg.width}x{fieldCfg.height}pt
                         </p>
                       )}
@@ -826,7 +826,7 @@ export const TemplatesPage: React.FC = () => {
 
                     <div className="flex items-center gap-1">
                       {isMapped ? (
-                        <CheckCircle size={15} className="text-emerald-600 flex-shrink-0" />
+                        <CheckCircle size={15} className="text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                       ) : (
                         <button
                           type="button"
@@ -834,7 +834,7 @@ export const TemplatesPage: React.FC = () => {
                             e.stopPropagation();
                             handleInsertAtDefaultPosition(key);
                           }}
-                          className="text-[10px] bg-slate-100 hover:bg-accent hover:text-primary font-bold px-2 py-0.5 rounded transition"
+                          className="text-[10px] bg-slate-100 dark:bg-slate-800 hover:bg-accent hover:text-primary dark:hover:bg-accent dark:hover:text-primary text-slate-700 dark:text-slate-300 font-bold px-2 py-0.5 rounded transition"
                           title="Inserir na folha em posição livre"
                         >
                           + Posicionar
@@ -847,7 +847,7 @@ export const TemplatesPage: React.FC = () => {
                             e.stopPropagation();
                             handleRemoveMapping(key);
                           }}
-                          className="p-1 text-slate-400 hover:text-red-500 rounded hover:bg-red-50 transition"
+                          className="p-1 text-slate-400 hover:text-red-500 rounded hover:bg-red-50 dark:hover:bg-red-950/40 transition"
                           title="Remover campo da folha"
                         >
                           <Trash2 size={13} />
@@ -865,11 +865,11 @@ export const TemplatesPage: React.FC = () => {
           </div>
 
           {/* Painel Central: Folha A4 com Bounding Box Padrão de Mercado */}
-          <div className="col-span-12 lg:col-span-6 bg-slate-200/80 rounded-2xl p-4 overflow-auto flex justify-center items-start h-[calc(100vh-130px)] shadow-inner">
+          <div className="col-span-12 lg:col-span-6 bg-slate-200/80 dark:bg-slate-950/80 rounded-2xl p-4 overflow-auto flex justify-center items-start h-[calc(100vh-130px)] shadow-inner">
             <div
               ref={paperRef}
               onClick={handleMapClick}
-              className="relative bg-white shadow-2xl group border border-slate-300 rounded overflow-hidden select-none transition-all"
+              className="relative bg-white pdf-canvas-sheet shadow-2xl group border border-slate-300 rounded overflow-hidden select-none transition-all"
               style={{
                 width: `${210 * zoom}mm`,
                 height: `${297 * zoom}mm`,
@@ -1085,16 +1085,16 @@ export const TemplatesPage: React.FC = () => {
           </div>
 
           {/* Painel Direito: Inspetor de Propriedades */}
-          <div className="col-span-12 lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col h-[calc(100vh-130px)] overflow-y-auto">
-            <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
-              <h3 className="text-xs font-black text-primary uppercase tracking-wider flex items-center gap-1.5">
+          <div className="col-span-12 lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col h-[calc(100vh-130px)] overflow-y-auto">
+            <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">
+              <h3 className="text-xs font-black text-primary dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
                 <Sliders size={15} className="text-accent" /> Propriedades do Campo
               </h3>
               {activeFieldForMapping && safeCoords[activeFieldForMapping] && (
                 <button
                   type="button"
                   onClick={() => handleRemoveMapping(activeFieldForMapping)}
-                  className="text-red-500 hover:text-red-700 p-1 hover:bg-red-50 rounded transition"
+                  className="text-red-500 hover:text-red-700 p-1 hover:bg-red-50 dark:hover:bg-red-950/40 rounded transition"
                   title="Remover campo"
                 >
                   <Trash2 size={15} />
@@ -1106,9 +1106,9 @@ export const TemplatesPage: React.FC = () => {
               <div className="space-y-4">
 
                 {/* Nome do Campo Selecionado */}
-                <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Campo Selecionado</span>
-                  <p className="text-sm font-black text-primary truncate uppercase mt-0.5">
+                <div className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700">
+                  <span className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-wider">Campo Selecionado</span>
+                  <p className="text-sm font-black text-primary dark:text-accent truncate uppercase mt-0.5">
                     {dynamicFieldLabels[activeFieldForMapping] || activeFieldForMapping}
                   </p>
                 </div>
@@ -1123,13 +1123,13 @@ export const TemplatesPage: React.FC = () => {
                   if (!activeOverflow.isOverflowing) return null;
 
                   return (
-                    <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 flex items-start gap-2.5 text-amber-900 shadow-xs animate-in fade-in">
-                      <AlertTriangle size={18} className="text-amber-600 shrink-0 mt-0.5" />
+                    <div className="bg-amber-50 dark:bg-amber-950/60 border-2 border-amber-300 dark:border-amber-700/80 rounded-2xl p-3 flex items-start gap-2.5 text-amber-900 dark:text-amber-200 shadow-xs animate-in fade-in">
+                      <AlertTriangle size={18} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                       <div>
-                        <span className="text-xs font-black uppercase tracking-tight block text-amber-800">
+                        <span className="text-xs font-black uppercase tracking-tight block text-amber-800 dark:text-amber-300">
                           Aviso de Espaço no PDF
                         </span>
-                        <p className="text-[11px] mt-0.5 text-amber-700 leading-snug">
+                        <p className="text-[11px] mt-0.5 text-amber-700 dark:text-amber-300 leading-snug">
                           {activeOverflow.reason}. Aumente as dimensões do campo ou reduza o tamanho da fonte para evitar cortes.
                         </p>
                       </div>
@@ -1140,62 +1140,62 @@ export const TemplatesPage: React.FC = () => {
                 {/* Seção 1: Dimensões e Posição */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-[11px] font-black text-primary dark:text-slate-100 uppercase tracking-wider flex items-center gap-1">
                       <Move size={13} className="text-accent" /> Posição & Tamanho
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500">Início X (Esquerda)</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Início X (Esquerda)</label>
                       <input
                         type="number"
                         min="0"
                         max="595"
                         value={activeConfig.x}
                         onChange={e => updateActiveFieldProperty('x', Math.round(Number(e.target.value)))}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-accent"
+                        className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-accent"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500">Início Y (Topo)</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Início Y (Topo)</label>
                       <input
                         type="number"
                         min="0"
                         max="842"
                         value={activeConfig.y}
                         onChange={e => updateActiveFieldProperty('y', Math.round(Number(e.target.value)))}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-accent"
+                        className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-accent"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500">Largura (Tamanho X)</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Largura (Tamanho X)</label>
                       <input
                         type="number"
                         min="25"
                         max="595"
                         value={activeConfig.width}
                         onChange={e => updateActiveFieldProperty('width', Math.round(Number(e.target.value)))}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-accent"
+                        className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-accent"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500">Altura (Tamanho Y)</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Altura (Tamanho Y)</label>
                       <input
                         type="number"
                         min="12"
                         max="400"
                         value={activeConfig.height}
                         onChange={e => updateActiveFieldProperty('height', Math.round(Number(e.target.value)))}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-accent"
+                        className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-accent"
                       />
                     </div>
                   </div>
 
                   {/* Resumo de Início e Fim */}
-                  <div className="bg-slate-100 p-2 rounded-xl text-[10px] text-slate-600 flex justify-between font-mono font-bold">
-                    <span>Fim X: <strong className="text-primary">{activeConfig.x + activeConfig.width} pt</strong></span>
-                    <span>Fim Y: <strong className="text-primary">{activeConfig.y + activeConfig.height} pt</strong></span>
+                  <div className="bg-slate-100 dark:bg-slate-800 p-2 rounded-xl text-[10px] text-slate-600 dark:text-slate-300 flex justify-between font-mono font-bold">
+                    <span>Fim X: <strong className="text-primary dark:text-accent">{activeConfig.x + activeConfig.width} pt</strong></span>
+                    <span>Fim Y: <strong className="text-primary dark:text-accent">{activeConfig.y + activeConfig.height} pt</strong></span>
                   </div>
 
                   {/* Botões Rápidos de Alinhamento na Página */}
@@ -1203,14 +1203,14 @@ export const TemplatesPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleCenterHorizontal}
-                      className="flex-1 text-[10px] bg-slate-100 hover:bg-primary hover:text-white p-1.5 rounded-lg font-bold text-slate-700 transition"
+                      className="flex-1 text-[10px] bg-slate-100 dark:bg-slate-800 hover:bg-primary dark:hover:bg-slate-700 hover:text-white p-1.5 rounded-lg font-bold text-slate-700 dark:text-slate-200 transition"
                     >
                       Centralizar na Folha
                     </button>
                     <button
                       type="button"
                       onClick={handleFullWidth}
-                      className="flex-1 text-[10px] bg-slate-100 hover:bg-primary hover:text-white p-1.5 rounded-lg font-bold text-slate-700 transition"
+                      className="flex-1 text-[10px] bg-slate-100 dark:bg-slate-800 hover:bg-primary dark:hover:bg-slate-700 hover:text-white p-1.5 rounded-lg font-bold text-slate-700 dark:text-slate-200 transition"
                     >
                       Largura Total
                     </button>
@@ -1218,17 +1218,17 @@ export const TemplatesPage: React.FC = () => {
                 </div>
 
                 {/* Seção 2: Tipografia (Fonte, Tamanho, Negrito e Itálico com visual padrão de mercado B e I) */}
-                <div className="space-y-2 border-t border-slate-100 pt-3">
-                  <span className="text-[11px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                <div className="space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <span className="text-[11px] font-black text-primary dark:text-slate-100 uppercase tracking-wider flex items-center gap-1">
                     <Type size={13} className="text-accent" /> Tipografia
                   </span>
 
                   <div>
-                    <label className="text-[10px] font-bold text-slate-500">Família da Fonte</label>
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Família da Fonte</label>
                     <select
                       value={activeConfig.font_family}
                       onChange={e => updateActiveFieldProperty('font_family', e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-accent mt-0.5"
+                      className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-accent mt-0.5"
                     >
                       <option value="helv">Helvetica</option>
                       <option value="times">Times New Roman</option>
@@ -1238,27 +1238,27 @@ export const TemplatesPage: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500">Tamanho</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Tamanho</label>
                       <input
                         type="number"
                         min="6"
                         max="36"
                         value={activeConfig.font_size}
                         onChange={e => updateActiveFieldProperty('font_size', Number(e.target.value))}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-accent mt-0.5"
+                        className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-accent mt-0.5"
                       />
                     </div>
 
                     {/* Botões de Negrito (B) e Itálico (I) Padrão do Mercado */}
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500 uppercase">Estilo do Texto</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Estilo do Texto</label>
                       <div className="flex gap-1.5 mt-0.5">
                         <button
                           type="button"
                           onClick={() => updateActiveFieldProperty('is_bold', !activeConfig.is_bold)}
                           className={`flex-1 h-8 rounded-lg border flex items-center justify-center transition-all ${activeConfig.is_bold
-                            ? 'bg-primary text-accent border-primary shadow-sm ring-1 ring-accent'
-                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                            ? 'bg-primary dark:bg-slate-950 text-accent border-primary dark:border-accent shadow-sm ring-1 ring-accent'
+                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
                             }`}
                           title="Negrito (Bold)"
                         >
@@ -1269,8 +1269,8 @@ export const TemplatesPage: React.FC = () => {
                           type="button"
                           onClick={() => updateActiveFieldProperty('is_italic', !activeConfig.is_italic)}
                           className={`flex-1 h-8 rounded-lg border flex items-center justify-center transition-all ${activeConfig.is_italic
-                            ? 'bg-primary text-accent border-primary shadow-sm ring-1 ring-accent'
-                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                            ? 'bg-primary dark:bg-slate-950 text-accent border-primary dark:border-accent shadow-sm ring-1 ring-accent'
+                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
                             }`}
                           title="Itálico (Italic)"
                         >
@@ -1283,16 +1283,16 @@ export const TemplatesPage: React.FC = () => {
                   {/* Alinhamento Horizontal e Vertical */}
                   <div className="space-y-2 pt-1">
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500 uppercase">Alinhamento Horizontal</label>
-                      <div className="flex border border-slate-200 rounded-lg overflow-hidden mt-0.5 bg-slate-50 p-0.5 gap-0.5">
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Alinhamento Horizontal</label>
+                      <div className="flex border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden mt-0.5 bg-slate-50 dark:bg-slate-800/80 p-0.5 gap-0.5">
                         {(['left', 'center', 'right', 'justify'] as const).map(align => (
                           <button
                             key={align}
                             type="button"
                             onClick={() => updateActiveFieldProperty('alignment', align)}
                             className={`flex-1 py-1.5 flex justify-center items-center rounded transition ${activeConfig.alignment === align
-                              ? 'bg-primary text-accent font-bold shadow-xs'
-                              : 'hover:bg-slate-200 text-slate-600'
+                              ? 'bg-primary dark:bg-slate-950 text-accent font-bold shadow-xs dark:border dark:border-accent/40'
+                              : 'hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
                               }`}
                             title={`Alinhar ${align === 'left' ? 'à Esquerda' : align === 'center' ? 'ao Centro' : align === 'right' ? 'à Direita' : 'Justificado'}`}
                           >
@@ -1306,16 +1306,16 @@ export const TemplatesPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500 uppercase">Alinhamento Vertical</label>
-                      <div className="flex border border-slate-200 rounded-lg overflow-hidden mt-0.5 bg-slate-50 p-0.5 gap-0.5">
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Alinhamento Vertical</label>
+                      <div className="flex border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden mt-0.5 bg-slate-50 dark:bg-slate-800/80 p-0.5 gap-0.5">
                         {(['top', 'middle', 'bottom'] as const).map(valign => (
                           <button
                             key={valign}
                             type="button"
                             onClick={() => updateActiveFieldProperty('vertical_alignment', valign)}
                             className={`flex-1 py-1.5 flex justify-center items-center rounded transition ${activeConfig.vertical_alignment === valign
-                              ? 'bg-primary text-accent font-bold shadow-xs'
-                              : 'hover:bg-slate-200 text-slate-600'
+                              ? 'bg-primary dark:bg-slate-950 text-accent font-bold shadow-xs dark:border dark:border-accent/40'
+                              : 'hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
                               }`}
                             title={`Alinhamento Vertical: ${valign === 'top' ? 'Superior (Topo)' : valign === 'middle' ? 'Central (Meio)' : 'Inferior (Base)'}`}
                           >
@@ -1348,31 +1348,31 @@ export const TemplatesPage: React.FC = () => {
                 </div>
 
                 {/* Seção 3: Cores e Bordas Estilo Visual */}
-                <div className="space-y-3 border-t border-slate-100 pt-3">
-                  <span className="text-[11px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                <div className="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <span className="text-[11px] font-black text-primary dark:text-slate-100 uppercase tracking-wider flex items-center gap-1">
                     <Palette size={13} className="text-accent" /> Cores & Aparência
                   </span>
 
                   {/* Cor do Texto - Quadrados Maiores */}
                   <div>
                     <div className="flex justify-between items-center mb-1.5">
-                      <label className="text-[10px] font-bold text-slate-500 uppercase">Cor do Texto</label>
-                      <span className="text-[10px] font-mono font-bold text-primary">{activeConfig.color || '#002B49'}</span>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Cor do Texto</label>
+                      <span className="text-[10px] font-mono font-bold text-primary dark:text-slate-200">{activeConfig.color || '#002B49'}</span>
                     </div>
 
                     <div className="grid grid-cols-4 gap-2">
                       {/* Botão Personalizada Maior com Label Clara */}
                       <label
-                        className="relative col-span-2 h-11 flex items-center justify-center gap-2 px-2 rounded-xl border-2 border-dashed border-accent bg-accent/10 hover:bg-accent/20 cursor-pointer transition"
+                        className="relative col-span-2 h-11 flex items-center justify-center gap-2 px-2 rounded-xl border-2 border-dashed border-accent bg-accent/10 dark:bg-accent/15 hover:bg-accent/20 cursor-pointer transition"
                         title="Clique aqui para abrir a paleta e escolher uma cor personalizada"
                       >
                         <input
                           type="color"
                           value={activeConfig.color || '#002B49'}
                           onChange={e => updateActiveFieldProperty('color', e.target.value)}
-                          className="w-6 h-6 rounded-md border border-slate-300 cursor-pointer p-0 bg-transparent"
+                          className="w-6 h-6 rounded-md border border-slate-300 dark:border-slate-600 cursor-pointer p-0 bg-transparent"
                         />
-                        <span className="text-[11px] font-black text-primary uppercase truncate">
+                        <span className="text-[11px] font-black text-primary dark:text-accent uppercase truncate">
                           🎨 Cor Personalizada
                         </span>
                       </label>
@@ -1383,7 +1383,7 @@ export const TemplatesPage: React.FC = () => {
                           type="button"
                           onClick={() => updateActiveFieldProperty('color', preset.hex)}
                           style={{ backgroundColor: preset.hex }}
-                          className={`h-11 rounded-xl border flex items-center justify-center transition shadow-sm ${activeConfig.color === preset.hex ? 'ring-2 ring-primary ring-offset-2 scale-105' : 'hover:opacity-90'
+                          className={`h-11 rounded-xl border flex items-center justify-center transition shadow-sm ${activeConfig.color === preset.hex ? 'ring-2 ring-primary dark:ring-accent ring-offset-2 scale-105' : 'hover:opacity-90'
                             }`}
                           title={preset.label}
                         >
@@ -1399,7 +1399,7 @@ export const TemplatesPage: React.FC = () => {
                           type="button"
                           onClick={() => updateActiveFieldProperty('color', preset.hex)}
                           style={{ backgroundColor: preset.hex }}
-                          className={`h-10 rounded-xl border flex items-center justify-center transition shadow-sm ${activeConfig.color === preset.hex ? 'ring-2 ring-primary ring-offset-2 scale-105' : 'hover:opacity-90'
+                          className={`h-10 rounded-xl border flex items-center justify-center transition shadow-sm ${activeConfig.color === preset.hex ? 'ring-2 ring-primary dark:ring-accent ring-offset-2 scale-105' : 'hover:opacity-90'
                             }`}
                           title={preset.label}
                         >
@@ -1410,9 +1410,9 @@ export const TemplatesPage: React.FC = () => {
                   </div>
 
                   {/* Cor de Fundo - Quadrado Maior */}
-                  <div className="pt-2 border-t border-slate-50">
+                  <div className="pt-2 border-t border-slate-50 dark:border-slate-800">
                     <div className="flex justify-between items-center mb-1.5">
-                      <label className="text-[10px] font-bold text-slate-500 uppercase">Cor de Fundo</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Cor de Fundo</label>
                       {activeConfig.background_color && (
                         <button
                           type="button"
@@ -1424,34 +1424,34 @@ export const TemplatesPage: React.FC = () => {
                       )}
                     </div>
                     <label
-                      className="flex items-center gap-3 p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer transition h-11"
+                      className="flex items-center gap-3 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer transition h-11"
                       title="Clique para escolher uma cor de preenchimento para a caixa"
                     >
                       <input
                         type="color"
                         value={activeConfig.background_color || '#ffffff'}
                         onChange={e => updateActiveFieldProperty('background_color', e.target.value)}
-                        className="w-7 h-7 rounded-lg border border-slate-300 cursor-pointer"
+                        className="w-7 h-7 rounded-lg border border-slate-300 dark:border-slate-600 cursor-pointer"
                       />
-                      <span className="text-xs font-bold text-slate-700">
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                         {activeConfig.background_color ? `Fundo: ${activeConfig.background_color}` : 'Transparente (Sem fundo)'}
                       </span>
                     </label>
                   </div>
 
                   {/* Estilo da Borda */}
-                  <div className="pt-2 border-t border-slate-50">
-                    <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1.5">
+                  <div className="pt-2 border-t border-slate-50 dark:border-slate-800">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase block mb-1.5">
                       Estilo da Borda
                     </label>
-                    <div className="flex border border-slate-200 rounded-xl overflow-hidden bg-slate-50 p-1 gap-1">
-                      {/* 1. Sem Borda: Moldura tracejada com barra diagonal */}
+                    <div className="flex border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-800/80 p-1 gap-1">
+                      {/* 1. Sem Borda */}
                       <button
                         type="button"
                         onClick={() => updateActiveFieldProperty('border_style', 'none')}
                         className={`flex-1 h-10 flex items-center justify-center rounded-lg transition border ${activeConfig.border_style === 'none'
-                          ? 'bg-primary text-accent border-primary shadow-sm'
-                          : 'hover:bg-slate-200 text-slate-400 border-transparent'
+                          ? 'bg-primary dark:bg-slate-950 text-accent border-primary dark:border-accent shadow-sm'
+                          : 'hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-300 border-transparent'
                           }`}
                         title="Sem Borda"
                       >
@@ -1460,26 +1460,26 @@ export const TemplatesPage: React.FC = () => {
                         </div>
                       </button>
 
-                      {/* 2. Borda Completa: Caixa com 4 lados sólidos */}
+                      {/* 2. Borda Completa */}
                       <button
                         type="button"
                         onClick={() => updateActiveFieldProperty('border_style', 'full')}
                         className={`flex-1 h-10 flex items-center justify-center rounded-lg transition border ${activeConfig.border_style === 'full'
-                          ? 'bg-primary text-accent border-primary shadow-sm'
-                          : 'hover:bg-slate-200 text-slate-400 border-transparent'
+                          ? 'bg-primary dark:bg-slate-950 text-accent border-primary dark:border-accent shadow-sm'
+                          : 'hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-300 border-transparent'
                           }`}
                         title="Borda Completa (Caixa)"
                       >
                         <div className="w-6 h-4 rounded-xs border-2 border-current" />
                       </button>
 
-                      {/* 3. Linha Abaixo: Apenas a base com linha sólida de destaque */}
+                      {/* 3. Linha Abaixo */}
                       <button
                         type="button"
                         onClick={() => updateActiveFieldProperty('border_style', 'bottom')}
                         className={`flex-1 h-10 flex items-center justify-center rounded-lg transition border ${activeConfig.border_style === 'bottom'
-                          ? 'bg-primary text-accent border-primary shadow-sm'
-                          : 'hover:bg-slate-200 text-slate-400 border-transparent'
+                          ? 'bg-primary dark:bg-slate-950 text-accent border-primary dark:border-accent shadow-sm'
+                          : 'hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-300 border-transparent'
                           }`}
                         title="Linha Abaixo (Sublinhado)"
                       >
@@ -1491,16 +1491,16 @@ export const TemplatesPage: React.FC = () => {
 
                     {/* Cor da Borda */}
                     {activeConfig.border_style !== 'none' && (
-                      <div className="mt-2 p-2 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-slate-600 uppercase">Cor da Borda</span>
+                      <div className="mt-2 p-2 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                        <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase">Cor da Borda</span>
                         <div className="flex items-center gap-2">
                           <input
                             type="color"
                             value={activeConfig.border_color || '#000000'}
                             onChange={e => updateActiveFieldProperty('border_color', e.target.value)}
-                            className="w-7 h-7 rounded-lg border border-slate-300 cursor-pointer"
+                            className="w-7 h-7 rounded-lg border border-slate-300 dark:border-slate-600 cursor-pointer"
                           />
-                          <span className="text-[11px] font-mono font-bold text-primary uppercase">
+                          <span className="text-[11px] font-mono font-bold text-primary dark:text-slate-200 uppercase">
                             {activeConfig.border_color || '#000000'}
                           </span>
                         </div>
@@ -1510,40 +1510,40 @@ export const TemplatesPage: React.FC = () => {
                 </div>
 
                 {/* Seção 4: Prefixo e Sufixo */}
-                <div className="space-y-2 border-t border-slate-100 pt-3">
-                  <span className="text-[11px] font-black text-primary uppercase tracking-wider block">
+                <div className="space-y-2 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <span className="text-[11px] font-black text-primary dark:text-slate-100 uppercase tracking-wider block">
                     Formatação Especial
                   </span>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500">Prefixo (Ex: "R$ ")</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Prefixo (Ex: "R$ ")</label>
                       <input
                         type="text"
                         value={activeConfig.prefix || ''}
                         onChange={e => updateActiveFieldProperty('prefix', e.target.value)}
                         placeholder="R$ "
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-accent mt-0.5"
+                        className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-accent mt-0.5"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-slate-500">Sufixo (Ex: " KG")</label>
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Sufixo (Ex: " KG")</label>
                       <input
                         type="text"
                         value={activeConfig.suffix || ''}
                         onChange={e => updateActiveFieldProperty('suffix', e.target.value)}
                         placeholder=" KG"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-accent mt-0.5"
+                        className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 focus:outline-accent mt-0.5"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Ação: Copiar Estilo para Todos */}
-                <div className="border-t border-slate-100 pt-3">
+                <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
                   <button
                     type="button"
                     onClick={handleCopyStyleToAll}
-                    className="w-full py-2.5 bg-slate-100 hover:bg-primary hover:text-white text-slate-700 rounded-xl font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-sm"
+                    className="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-primary dark:hover:bg-slate-700 hover:text-white text-slate-700 dark:text-slate-200 rounded-xl font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-sm"
                     title="Aplica a mesma fonte, tamanho, estilo negrito/itálico, cores, borda e alinhamento em todos os outros campos"
                   >
                     <Copy size={13} /> Replicar Estilo para Todos
@@ -1552,10 +1552,10 @@ export const TemplatesPage: React.FC = () => {
 
               </div>
             ) : (
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-slate-400">
-                <Sliders size={36} className="text-slate-300 mb-2" />
-                <p className="text-xs font-black text-primary uppercase">Nenhum campo selecionado</p>
-                <p className="text-[11px] text-slate-500 mt-1 font-medium">
+              <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-slate-400 dark:text-slate-500">
+                <Sliders size={36} className="text-slate-300 dark:text-slate-600 mb-2" />
+                <p className="text-xs font-black text-primary dark:text-slate-200 uppercase">Nenhum campo selecionado</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-medium">
                   Selecione um campo na lista à esquerda ou clique numa caixa na folha para ajustar tamanho, posições, fonte e cores.
                 </p>
               </div>
@@ -1567,7 +1567,7 @@ export const TemplatesPage: React.FC = () => {
         {/* MODAL INTERNO: Pré-visualização do PDF de Teste no site */}
         {isTestPdfModalOpen && testPdfBlobUrl && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/60 backdrop-blur-sm animate-in fade-in">
-            <div className="bg-white w-full max-w-5xl h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 animate-in zoom-in-95">
+            <div className="bg-white dark:bg-slate-900 w-full max-w-5xl h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800 animate-in zoom-in-95">
 
               {/* Header do Modal */}
               <div className="bg-primary p-4 px-6 flex items-center justify-between text-white">
@@ -1607,7 +1607,7 @@ export const TemplatesPage: React.FC = () => {
               </div>
 
               {/* Corpo do Modal: Visualizador PDF embutido */}
-              <div className="flex-1 bg-slate-100 p-2 relative">
+              <div className="flex-1 bg-slate-100 dark:bg-slate-950 p-2 relative">
                 <iframe
                   src={testPdfBlobUrl}
                   className="w-full h-full border-0 rounded-2xl shadow-inner bg-white"
@@ -1616,13 +1616,13 @@ export const TemplatesPage: React.FC = () => {
               </div>
 
               {/* Rodapé do Modal */}
-              <div className="p-3 bg-white border-t border-slate-200 flex justify-between items-center px-6">
+              <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center px-6">
                 <span className="text-xs text-slate-500 font-medium">
                 </span>
                 <button
                   type="button"
                   onClick={handleCloseTestPdfModal}
-                  className="px-5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold uppercase transition"
+                  className="px-5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold uppercase transition"
                 >
                   Voltar ao Editor
                 </button>
@@ -1639,24 +1639,24 @@ export const TemplatesPage: React.FC = () => {
   // --- MODO LISTA DE MODELOS ---
   return (
     <div className="w-full max-w-6xl p-6 py-12 animate-in fade-in duration-700 h-full flex flex-col">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 border-b border-slate-100 pb-8">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12 border-b border-slate-100 dark:border-slate-800 pb-8">
         <div>
-          <h1 className="text-4xl font-black tracking-tighter text-slate-900 uppercase">
+          <h1 className="text-4xl font-black tracking-tighter text-slate-900 dark:text-slate-100 uppercase">
             Modelos de <span className="text-accent">PDF</span>
           </h1>
-          <p className="text-slate-500 font-bold tracking-widest text-[10px] uppercase mt-1">
+          <p className="text-slate-500 dark:text-slate-400 font-bold tracking-widest text-[10px] uppercase mt-1">
             Configuração Avançada de Layout e Templates Aduaneiros
           </p>
         </div>
         <div className="flex items-center gap-4">
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-400" size={18} />
             <input
               type="text"
               placeholder="Buscar modelos..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-11 pr-6 py-4 bg-white border border-slate-200 rounded-xl text-xs font-bold uppercase tracking-widest focus:border-accent outline-none transition-all w-64 shadow-sm"
+              className="pl-11 pr-6 py-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-bold uppercase tracking-widest focus:border-accent outline-none transition-all w-64 shadow-sm text-slate-900 dark:text-slate-100"
             />
           </div>
           <button
@@ -1671,34 +1671,34 @@ export const TemplatesPage: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredTemplates.map((template) => (
-          <div key={template.id} className="group relative bg-white rounded-3xl p-8 border border-slate-200 shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all">
+          <div key={template.id} className="group relative bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all">
             <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
               <button
                 onClick={() => handleDuplicate(template.id)}
-                className="p-2 bg-slate-50 text-slate-400 hover:text-accent rounded-lg transition-colors border border-slate-100"
+                className="p-2 bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-accent rounded-lg transition-colors border border-slate-100 dark:border-slate-700"
                 title="Duplicar Modelo"
               >
                 <Copy size={16} />
               </button>
               <button
                 onClick={() => handleDelete(template.id)}
-                className="p-2 bg-slate-50 text-slate-400 hover:text-red-500 rounded-lg transition-colors border border-slate-100"
+                className="p-2 bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-red-500 rounded-lg transition-colors border border-slate-100 dark:border-slate-700"
                 title="Excluir Modelo"
               >
                 <Trash2 size={16} />
               </button>
             </div>
 
-            <div className="mb-6 w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+            <div className="mb-6 w-14 h-14 bg-slate-50 dark:bg-slate-800 rounded-2xl flex items-center justify-center text-primary dark:text-accent group-hover:bg-primary group-hover:text-white transition-all">
               <FileText size={28} />
             </div>
 
-            <h3 className="text-xl font-black text-slate-800 uppercase mb-2 truncate pr-16">{template.nome_modelo}</h3>
-            <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6">
+            <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 uppercase mb-2 truncate pr-16">{template.nome_modelo}</h3>
+            <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-widest mb-6">
               <span className="flex items-center gap-2">
                 <Database size={12} /> {Object.keys(template.coordenadas || {}).length} Campos Mapeados
               </span>
-              <span className="bg-slate-100 px-2 py-0.5 rounded text-[8px] font-bold">{template.tipo_documento || 'Invoice'}</span>
+              <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded text-[8px] font-bold">{template.tipo_documento || 'Invoice'}</span>
             </div>
 
             <button
@@ -1707,7 +1707,7 @@ export const TemplatesPage: React.FC = () => {
                 setCoords(template.coordenadas || {});
                 setActiveFieldForMapping(null);
               }}
-              className="w-full py-3 bg-slate-50 text-slate-700 hover:bg-primary hover:text-white rounded-xl font-black text-xs uppercase tracking-widest border border-slate-100 transition-all shadow-sm"
+              className="w-full py-3 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-primary dark:hover:bg-slate-700 hover:text-white rounded-xl font-black text-xs uppercase tracking-widest border border-slate-100 dark:border-slate-700 transition-all shadow-sm"
             >
               Configurar Layout
             </button>
@@ -1715,8 +1715,8 @@ export const TemplatesPage: React.FC = () => {
         ))}
 
         {templates.length === 0 && !isFetching && (
-          <div className="col-span-full py-20 text-center bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-200">
-            <div className="mx-auto w-20 h-20 mb-6 bg-slate-100 rounded-3xl flex items-center justify-center text-slate-300">
+          <div className="col-span-full py-20 text-center bg-slate-50 dark:bg-slate-900 rounded-[3rem] border-2 border-dashed border-slate-200 dark:border-slate-800">
+            <div className="mx-auto w-20 h-20 mb-6 bg-slate-100 dark:bg-slate-800 rounded-3xl flex items-center justify-center text-slate-300 dark:text-slate-600">
               <Layout size={40} />
             </div>
             <h2 className="text-2xl font-black text-slate-400 uppercase mb-2">Nenhum modelo encontrado</h2>
@@ -1728,7 +1728,7 @@ export const TemplatesPage: React.FC = () => {
       {/* Modal Novo Modelo */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/40 backdrop-blur-md animate-in fade-in">
-          <div className="bg-white w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 animate-in zoom-in-95">
+          <div className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 dark:border-slate-800 animate-in zoom-in-95">
             <div className="bg-primary p-8 text-center relative overflow-hidden">
               <h2 className="text-2xl font-black text-white uppercase tracking-tight relative z-10">
                 Novo <span className="text-accent">Modelo</span>
@@ -1738,23 +1738,23 @@ export const TemplatesPage: React.FC = () => {
 
             <form onSubmit={handleUpload} className="p-8 space-y-5">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1">Nome do Modelo</label>
+                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest px-1">Nome do Modelo</label>
                 <input
                   type="text"
                   required
                   value={nomeModelo}
                   onChange={(e) => setNomeModelo(e.target.value)}
                   placeholder="Ex: Fatura Comercial MR4"
-                  className="w-full bg-slate-50 px-5 py-3.5 rounded-2xl border border-slate-200 focus:border-accent outline-none text-sm font-bold transition-all"
+                  className="w-full bg-slate-50 dark:bg-slate-800 px-5 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 focus:border-accent outline-none text-sm font-bold text-slate-900 dark:text-slate-100 transition-all"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1">Tipo de Documento</label>
+                <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest px-1">Tipo de Documento</label>
                 <select
                   value={tipoDocumento}
                   onChange={e => setTipoDocumento(e.target.value)}
-                  className="w-full bg-slate-50 px-5 py-3.5 rounded-2xl border border-slate-200 focus:border-accent outline-none text-sm font-bold transition-all"
+                  className="w-full bg-slate-50 dark:bg-slate-800 px-5 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 focus:border-accent outline-none text-sm font-bold text-slate-900 dark:text-slate-100 transition-all"
                 >
                   <option value="Invoice">Invoice (Fatura Comercial)</option>
                   <option value="Packing List">Packing List (Romaneio)</option>
@@ -1772,18 +1772,18 @@ export const TemplatesPage: React.FC = () => {
                   onChange={e => setUseBlankPage(e.target.checked)}
                   className="w-4 h-4 rounded text-accent accent-accent cursor-pointer"
                 />
-                <label htmlFor="blankPageCheck" className="text-xs font-bold text-slate-700 cursor-pointer">
+                <label htmlFor="blankPageCheck" className="text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">
                   Começar com Folha em Branco (Sem PDF base)
                 </label>
               </div>
 
               {!useBlankPage && (
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest px-1">PDF Base (Formulário Vazio)</label>
+                  <label className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest px-1">PDF Base (Formulário Vazio)</label>
                   <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-accent/30 rounded-2xl cursor-pointer hover:bg-accent/5 transition-all bg-accent/5">
                     <div className="flex flex-col items-center justify-center pt-3 pb-3 text-center px-4">
                       <Upload className="mb-2 text-accent" size={24} />
-                      <p className="text-xs font-bold text-slate-700">
+                      <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
                         {selectedFile ? selectedFile.name : 'Clique para selecionar o PDF'}
                       </p>
                     </div>
@@ -1793,23 +1793,23 @@ export const TemplatesPage: React.FC = () => {
               )}
 
               {useBlankPage && (
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-center">
+                <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
                   <FilePlus size={28} className="mx-auto text-slate-400 mb-1" />
-                  <p className="text-xs font-bold text-slate-600">Folha limpa A4 (595x842 pt) será gerada para o layout.</p>
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-300">Folha limpa A4 (595x842 pt) será gerada para o layout.</p>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-4 bg-accent text-primary rounded-2xl font-black text-sm uppercase tracking-wider transition-all shadow-lg hover:brightness-105 active:scale-95 disabled:bg-slate-300"
+                className="w-full py-4 bg-accent text-primary rounded-2xl font-black text-sm uppercase tracking-wider transition-all shadow-lg hover:brightness-105 active:scale-95 disabled:bg-slate-300 dark:disabled:bg-slate-700"
               >
                 {isLoading ? <Loader2 className="animate-spin mx-auto" size={20} /> : <><Sparkles size={18} className="inline mr-2" /> CRIAR MODELO</>}
               </button>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-full text-xs font-bold text-slate-400 uppercase hover:text-slate-600 transition-all text-center block pt-1"
+                className="w-full text-xs font-bold text-slate-400 uppercase hover:text-slate-600 dark:hover:text-slate-300 transition-all text-center block pt-1"
               >
                 Cancelar
               </button>

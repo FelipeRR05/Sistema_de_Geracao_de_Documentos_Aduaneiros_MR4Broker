@@ -75,8 +75,8 @@ const UploadPage: React.FC<UploadPageProps> = ({ onUploadComplete }) => {
           <label className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-accent/20 rounded-3xl cursor-pointer hover:bg-accent/5 transition-all group bg-accent/5">
             <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
               <Upload className="mb-4 text-accent/60 group-hover:text-accent transition-colors" size={40} />
-              <p className="text-sm font-bold text-slate-400">Clique para anexar Documentos Aduaneiros</p>
-              <p className="text-xs text-slate-500 mt-2">Suporta faturas, bookings e packing lists</p>
+              <p className="text-sm font-bold text-slate-400 dark:text-slate-300">Clique para anexar Documentos Aduaneiros</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Suporta faturas, bookings e packing lists</p>
             </div>
             <input type="file" className="hidden" multiple onChange={onFileChange} accept=".pdf,.xlsx,.xls" />
           </label>
@@ -84,17 +84,17 @@ const UploadPage: React.FC<UploadPageProps> = ({ onUploadComplete }) => {
           {files.length > 0 && (
             <div className="mt-8 space-y-3 max-h-52 overflow-y-auto pr-3 custom-scrollbar">
               {files.map((file, idx) => (
-                <div key={idx} className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-white/5 group animate-in slide-in-from-right-4">
+                <div key={idx} className="flex items-center justify-between p-4 bg-primary/5 dark:bg-slate-800/80 rounded-2xl border border-white/5 dark:border-slate-700 group animate-in slide-in-from-right-4">
                   <div className="flex items-center gap-4">
                     <div className="p-3 bg-accent/10 rounded-xl text-accent">
                       <FileText size={20} />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-slate-300 truncate max-w-[280px]">{file.name}</p>
-                      <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Pronto para processamento</p>
+                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200 truncate max-w-[280px]">{file.name}</p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">Pronto para processamento</p>
                     </div>
                   </div>
-                  <button onClick={() => removeFile(idx)} className="text-slate-600 hover:text-destructive transition-colors p-2 hover:bg-destructive/10 rounded-lg">
+                  <button onClick={() => removeFile(idx)} className="text-slate-400 dark:text-slate-400 hover:text-destructive transition-colors p-2 hover:bg-destructive/10 rounded-lg">
                     <X size={20} />
                   </button>
                 </div>
@@ -110,7 +110,7 @@ const UploadPage: React.FC<UploadPageProps> = ({ onUploadComplete }) => {
             className={`w-full mt-10 py-5 rounded-2xl font-black text-xl transition-all shadow-[0_10px_40px_-10px_rgba(225,177,44,0.3)] flex items-center justify-center gap-4
               ${files.length > 0 && !isUploading
                 ? 'bg-accent text-primary hover:brightness-110 transform hover:-translate-y-1'
-                : 'bg-slate-800 text-slate-600 cursor-not-allowed'
+                : 'bg-slate-800 text-slate-600 dark:bg-slate-800 dark:text-slate-500 cursor-not-allowed'
               }`}
           >
             {isUploading ? (
